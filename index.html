@@ -283,7 +283,7 @@
         <button type="button" class="btn-primary" id="save-entry-btn" onclick="saveEntry()">Αποθήκευση</button>
         <div class="timer-row">
           <button type="button" class="btn-timer num" id="timer-btn" onclick="toggleTimer()"><span id="timer-indicator" style="display:none;" class="live-dot"></span><span id="timer-label">Start</span></button>
-          <button type="button" class="btn-sound" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Ήχος χρονόμετρου"><span id="sound-icon">🔊</span><span id="sound-label">Ήχος</span></button>
+          <button type="button" class="btn-sound" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Ήχος/GIF χρονόμετρου"><span id="sound-icon">🔊</span><span id="sound-label">Ήχος/GIF</span></button>
         </div>
         <div class="timer-meta num" id="timer-meta" style="display:none;"></div>
       </div>
@@ -405,6 +405,7 @@
     }
 
     function showTimerGif(mode) {
+      if (!soundEnabled) return;
       const src = CUSTOM_GIF_SRCS[mode];
       const overlay = document.getElementById('gif-overlay');
       const img = document.getElementById('gif-overlay-img');
@@ -422,14 +423,15 @@
       if (!btn) return;
       btn.classList.toggle('muted', !soundEnabled);
       icon.textContent = soundEnabled ? '🔊' : '🔇';
-      label.textContent = soundEnabled ? 'Ήχος' : 'Σίγαση';
+      label.textContent = soundEnabled ? 'Ήχος/GIF' : 'Σίγαση';
+      if (!soundEnabled) hideGifOverlay();
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
       localStorage.setItem(KEY_SOUND_ENABLED, soundEnabled ? '1' : '0');
       updateSoundUI();
-      showToast(soundEnabled ? 'Ήχος Start/Stop ενεργός' : 'Σίγαση Start/Stop');
+      showToast(soundEnabled ? 'Ήχος & GIF ενεργά' : 'Σίγαση ήχου & GIF');
     }
 
     function playTimerCue(mode) {
